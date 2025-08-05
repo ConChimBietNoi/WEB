@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+          <title>Demo - TopLap</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    
+    .demo-container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      padding: 3rem;
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+    }
+    
+    .demo-header {
+      margin-bottom: 2rem;
+    }
+    
+    .demo-header h1 {
+      font-size: 2.5rem;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+    
+    .demo-header p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+    
+    .demo-section {
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 10px;
+    }
+    
+    .demo-section h3 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+    
+    .demo-btn {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      margin: 0.5rem;
+    }
+    
+    .demo-btn:hover {
+      transform: translateY(-2px);
+    }
+    
+    .demo-btn.danger {
+      background: linear-gradient(45deg, #e74c3c, #c0392b);
+    }
+    
+    .demo-btn.success {
+      background: linear-gradient(45deg, #27ae60, #2ecc71);
+    }
+    
+    .demo-info {
+      background: #e8f4fd;
+      border-left: 4px solid #3498db;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 5px;
+    }
+    
+    .demo-info h4 {
+      color: #2980b9;
+      margin-bottom: 0.5rem;
+    }
+    
+    .demo-info ul {
+      text-align: left;
+      margin-left: 1rem;
+    }
+    
+    .demo-info li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .demo-credentials {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      padding: 1rem;
+      border-radius: 10px;
+      margin: 1rem 0;
+    }
+    
+    .demo-credentials h4 {
+      color: #856404;
+      margin-bottom: 1rem;
+    }
+    
+    .credential-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #ffeaa7;
+    }
+    
+    .credential-item:last-child {
+      border-bottom: none;
+    }
+    
+    .credential-label {
+      font-weight: bold;
+      color: #856404;
+    }
+    
+    .credential-value {
+      color: #2c3e50;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <div class="demo-header">
+              <h1><i class="fas fa-laptop"></i> TopLap Demo</h1>
+      <p>Hệ thống đăng nhập và đăng ký hoàn chỉnh</p>
+    </div>
+    
+    <div class="demo-section">
+      <h3><i class="fas fa-info-circle"></i> Hướng dẫn sử dụng</h3>
+      <div class="demo-info">
+        <h4>Chức năng chính:</h4>
+        <ul>
+          <li><strong>Đăng ký:</strong> Tạo tài khoản mới với validation đầy đủ</li>
+          <li><strong>Đăng nhập:</strong> Xác thực thông tin và lưu session</li>
+          <li><strong>Giỏ hàng:</strong> Thêm, xóa, cập nhật số lượng sản phẩm</li>
+          <li><strong>Profile:</strong> Xem và cập nhật thông tin cá nhân</li>
+          <li><strong>Đăng xuất:</strong> Xóa session và chuyển về trang chủ</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="demo-section">
+      <h3><i class="fas fa-user-plus"></i> Tạo tài khoản demo</h3>
+      <p>Click nút bên dưới để tạo tài khoản mẫu:</p>
+      <button class="demo-btn success" onclick="createDemoAccount()">
+        <i class="fas fa-user-plus"></i> Tạo tài khoản demo
+      </button>
+    </div>
+    
+    <div class="demo-section">
+      <h3><i class="fas fa-key"></i> Thông tin đăng nhập demo</h3>
+      <div class="demo-credentials">
+        <h4>Tài khoản mẫu:</h4>
+        <div class="credential-item">
+          <span class="credential-label">Email:</span>
+                      <span class="credential-value">demo@toplap.vn</span>
+        </div>
+        <div class="credential-item">
+          <span class="credential-label">Mật khẩu:</span>
+          <span class="credential-value">123456</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="demo-section">
+      <h3><i class="fas fa-cogs"></i> Quản lý dữ liệu</h3>
+      <button class="demo-btn" onclick="clearAllData()">
+        <i class="fas fa-trash"></i> Xóa tất cả dữ liệu
+      </button>
+      <button class="demo-btn" onclick="viewAllUsers()">
+        <i class="fas fa-users"></i> Xem tất cả users
+      </button>
+    </div>
+    
+    <div class="demo-section">
+      <h3><i class="fas fa-rocket"></i> Bắt đầu sử dụng</h3>
+      <a href="index.html" class="demo-btn">
+        <i class="fas fa-home"></i> Về trang chủ
+      </a>
+      <a href="register.html" class="demo-btn success">
+        <i class="fas fa-user-plus"></i> Đăng ký
+      </a>
+      <a href="login.html" class="demo-btn">
+        <i class="fas fa-sign-in-alt"></i> Đăng nhập
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Tạo tài khoản demo
+    function createDemoAccount() {
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      
+      // Kiểm tra xem tài khoản demo đã tồn tại chưa
+              const existingDemo = users.find(user => user.email === 'demo@toplap.vn');
+      
+      if (existingDemo) {
+        showMessage('Tài khoản demo đã tồn tại!', 'info');
+        return;
+      }
+      
+      const demoUser = {
+        id: Date.now(),
+        firstName: 'Demo',
+        lastName: 'User',
+        fullName: 'Demo User',
+                    email: 'demo@toplap.vn',
+        phone: '0123456789',
+        password: '123456',
+        createdAt: new Date().toISOString()
+      };
+      
+      users.push(demoUser);
+      localStorage.setItem('users', JSON.stringify(users));
+      
+      showMessage('Đã tạo tài khoản demo thành công!', 'success');
+    }
+    
+    // Xóa tất cả dữ liệu
+    function clearAllData() {
+      if (confirm('Bạn có chắc muốn xóa tất cả dữ liệu?')) {
+        localStorage.clear();
+        sessionStorage.clear();
+        showMessage('Đã xóa tất cả dữ liệu!', 'success');
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
+      }
+    }
+    
+    // Xem tất cả users
+    function viewAllUsers() {
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      if (users.length === 0) {
+        showMessage('Chưa có tài khoản nào!', 'info');
+        return;
+      }
+      
+      let userList = 'Danh sách tài khoản:\n\n';
+      users.forEach((user, index) => {
+        userList += `${index + 1}. ${user.fullName} (${user.email})\n`;
+      });
+      
+      alert(userList);
+    }
+    
+    // Hàm hiển thị thông báo
+    function showMessage(message, type) {
+      const messageDiv = document.createElement('div');
+      messageDiv.textContent = message;
+      
+      messageDiv.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 10px;
+        color: white;
+        font-weight: bold;
+        z-index: 10000;
+        animation: slideIn 0.3s ease;
+        max-width: 300px;
+      `;
+      
+      if (type === 'success') {
+        messageDiv.style.background = 'linear-gradient(45deg, #27ae60, #2ecc71)';
+      } else if (type === 'error') {
+        messageDiv.style.background = 'linear-gradient(45deg, #e74c3c, #c0392b)';
+      } else {
+        messageDiv.style.background = 'linear-gradient(45deg, #3498db, #2980b9)';
+      }
+      
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes slideIn {
+          from {
+            transform: translateX(100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+      
+      document.body.appendChild(messageDiv);
+      
+      setTimeout(() => {
+        messageDiv.remove();
+      }, 5000);
+    }
+  </script>
+</body>
+</html> 
